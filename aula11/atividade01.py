@@ -90,6 +90,38 @@ try:
 except Exception as e:
     print(f'Erro ao obter medidas estatisticas {e}')
 
+
+try:
+    print('\nObtendo medidas de dispersão...')
+    variancia = np.var(array_estelionato)
+
+    distancia_variancia_media = variancia / (media ** 2) * 100
+
+    desvio_padrao = np.std(array_estelionato)
+
+    coef_variacao = desvio_padrao / media * 100
+
+    print(f'Variância: {variancia}')
+    print(f'Distância Variância e Média: {distancia_variancia_media}')
+    print(f'Desvio Padrão: {desvio_padrao}')
+    print(f'Coeficiente de variação: {coef_variacao}')
+
+except Exception as e:
+    print(f'Erro ao obter medidas de dispersão {e}')
+
+try:
+    print('\nCalculando medidas de distribuição...')
+    assimetria = df_ordenados['estelionato'].skew()
+    print(f'Assimetria: {assimetria}')
+
+
+    curtose = df_ordenados['estelionato'].kurtosis()
+    print(f'Curtose: {curtose}')
+    
+
+except Exception as e:
+    print(f'Erro ao obter medidas de distribuição {e}')
+
 try:
     print('\nVisualizando os dados')
 
@@ -122,6 +154,12 @@ try:
     
     plt.text(0.6, 0.9, f'Amplitude: {amplitude_total}', fontsize=12)
     plt.text(0.6, 0.8, f'IQR: {iqr}', fontsize=12)
+    plt.text(0.6, 0.7, f'Variância: {variancia:.2f}', fontsize=12)
+    plt.text(0.6, 0.6, f'Dist. Var. e Media: {distancia_variancia_media:.2f}', fontsize=12)
+    plt.text(0.6, 0.5, f'Desvio Padrão: {desvio_padrao:.2f}', fontsize=12)
+    plt.text(0.6, 0.4, f'Coef. Variação: {coef_variacao:.2f}', fontsize=12)
+    plt.text(0.6, 0.3, f'Assimetria : {assimetria:.2f}', fontsize=12 )
+    plt.text(0.6, 0.2, f'Curtose : {curtose:.2f}', fontsize=12 )
 
 
     # Posição 4
@@ -138,7 +176,7 @@ try:
 
     plt.barh(df_estelionato_outliers_superiores_ordenados['mes_ano'], df_estelionato_outliers_superiores_ordenados['estelionato'])
 
-    plt.title('Ranking dos meses com outliers superiores')
+    plt.title('Ranking dos anos e meses com outliers superiores')
 
 
     plt.show()

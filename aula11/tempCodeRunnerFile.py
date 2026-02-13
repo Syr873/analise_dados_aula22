@@ -1,0 +1,5 @@
+plt.text(0.6, 0.8, f'IQR: {iqr}', fontsize=12)
+    plt.text(0.6, 0.7, f'Variância: {variancia:.2f}', fontsize=12)
+    plt.text(0.6, 0.6, f'Dist. Var. e Media: {distancia_variancia_media:.2f}', fontsize=12)
+    plt.text(0.6, 0.5, f'Desvio Padrão: {desvio_padrao:.2f}', fontsize=12)
+    plt.text(0.6, 0.4, f'Coef. Variação: {coef_variacao:.2f}', fontsize=12)
